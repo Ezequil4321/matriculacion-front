@@ -2,26 +2,29 @@ import React from "react";
 import { useNavigate } from "react-router-dom";
 import "../styles/Global.css";
 
-export default function Navbar({ setIsLoggedIn }) {
+export default function Navbar() {
   const navigate = useNavigate();
 
   const handleLogout = () => {
-    localStorage.removeItem("logueado");
-    setIsLoggedIn(false);
-    navigate("/");
+    // Borrar token JWT
+    localStorage.removeItem("token");
+
+    // Redirigir al login
+    navigate("/login");
   };
 
   return (
-    <div className="navbar">
-      <h1 onClick={() => navigate("/inicio")}>Proyecto de PSIS</h1>
-      <div className="navbar-buttons">
-        <button onClick={() => navigate("/inicio")}>Inicio</button>
-        <button onClick={() => navigate("/alumnos")}>Alumnos</button>
-        <button onClick={() => navigate("/cursos")}>Cursos</button>
-        <button onClick={() => navigate("/materias")}>Materias</button>
-        <button onClick={() => navigate("/matriculas")}>Matrículas</button>
-        <button onClick={handleLogout}>Cerrar Sesión</button>
+    <nav className="navbar">
+      <div className="navbar-title" onClick={() => navigate("/inicio")}>
+        Proyecto de PSIS
       </div>
-    </div>
+      <div className="navbar-buttons">
+        <button className="btn-primary" onClick={() => navigate("/inicio")}>Inicio</button>
+        <button className="btn-primary" onClick={() => navigate("/alumnos")}>Alumnos</button>
+        <button className="btn-primary" onClick={() => navigate("/cursos")}>Cursos</button>
+        <button className="btn-primary" onClick={() => navigate("/matriculas")}>Matrículas</button>
+        <button className="btn-primary" onClick={handleLogout}>Cerrar Sesión</button>
+      </div>
+    </nav>
   );
 }

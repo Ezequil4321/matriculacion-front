@@ -1,42 +1,43 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { registrarUsuario } from "../api/services/auth";
+import "../styles/Global.css";
 
-export default function Registro({ setUsuarios }) {
-  const [correo, setCorreo] = useState("");
-  const [nombre, setNombre] = useState("");
-  const [apellido, setApellido] = useState("");
-  const [password, setPassword] = useState("");
-  const [confirmar, setConfirmar] = useState("");
-  const [error, setError] = useState("");
+export default function Registro() {
   const navigate = useNavigate();
 
-  const handleRegistro = (e) => {
+  const [form, setForm] = useState({
+    nombre: "",
+    correo: "",
+    password: "",
+  });
+
+  const [error, setError] = useState("");
+  const [exito, setExito] = useState("");
+
+  const handleChange = (e) => {
+    setForm({ ...form, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    const { nombre, correo, password } = form;
 
-    if (!correo || !nombre || !apellido || !password || !confirmar) {
-      setError("Completa todos los campos.");
+    if (!nombre || !correo || !password) {
+      setError("Por favor completá todos los campos.");
+      setExito("");
       return;
     }
 
-    if (password !== confirmar) {
-      setError("Las contraseñas no coinciden.");
-      return;
+    try {
+      await registrarUsuario(form);
+      setExito("Usuario registrado correctamente.");
+      setError("");
+      setTimeout(() => navigate("/"), 1500);
+    } catch (err) {
+      setError("Error al registrar. Verificá los datos.");
+      setExito("");
     }
-
-    const nuevoUsuario = {
-      id: Date.now(),
-      correo,
-      nombre,
-      apellido,
-      password,
-    };
-
-    if (setUsuarios) {
-      setUsuarios((prev) => [...prev, nuevoUsuario]);
-    }
-
-    alert("Registro exitoso 🎉");
-    navigate("/");
   };
 
   return (
@@ -44,123 +45,41 @@ export default function Registro({ setUsuarios }) {
       <div className="registro-card">
         <h2>Registro de Usuario</h2>
         {error && <p className="error-message">{error}</p>}
-        <form onSubmit={handleRegistro}>
+        {exito && <p className="success-message">{exito}</p>}
+        <form onSubmit={handleSubmit}>
+          <label>Nombre completo</label>
+          <input
+            type="text"
+            name="nombre"
+            value={form.nombre}
+            onChange={handleChange}
+            placeholder="Ej: Juan Pérez"
+          />
           <label>Correo electrónico</label>
           <input
             type="email"
-            value={correo}
-            onChange={(e) => setCorreo(e.target.value)}
-            placeholder="Ingrese su correo electrónico"
-          />
-          <label>Nombre</label>
-          <input
-            type="text"
-            value={nombre}
-            onChange={(e) => setNombre(e.target.value)}
-            placeholder="Ingrese su nombre"
-          />
-          <label>Apellido</label>
-          <input
-            type="text"
-            value={apellido}
-            onChange={(e) => setApellido(e.target.value)}
-            placeholder="Ingrese sus apellidos"
+            name="correo"
+            value={form.correo}
+            onChange={handleChange}
+            placeholder="Ej: juan@example.com"
           />
           <label>Contraseña</label>
           <input
             type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            placeholder="Ingrese una contraseña"
-          />
-          <label>Confirmar Contraseña</label>
-          <input
-            type="password"
-            value={confirmar}
-            onChange={(e) => setConfirmar(e.target.value)}
-            placeholder="Confirme su contraseña"
+            name="password"
+            value={form.password}
+            onChange={handleChange}
+            placeholder="Mínimo 6 caracteres"
           />
           <button type="submit" className="btn-primary">Registrarse</button>
         </form>
         <p>
-          ¿Ya tienes cuenta?{" "}
+          ¿Ya tenés cuenta?{" "}
           <span className="link" onClick={() => navigate("/")}>
-            Inicia sesión aquí
+            Iniciá sesión
           </span>
         </p>
       </div>
     </div>
   );
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

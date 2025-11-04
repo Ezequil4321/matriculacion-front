@@ -1,12 +1,11 @@
 import React, { useState } from "react";
-import "../styles/Alumnos.css";
+import { useAlumnos } from "../hooks/useAlumnos";
+import { useMatriculas } from "../hooks/useMatriculas";
+import "../styles/Global.css";
 
 export default function Alumnos() {
-  const [alumnos, setAlumnos] = useState([
-    { id: 1, nombre: "Juan", apellido: "Pérez", email: "juan@example.com", cedula: "12345678" },
-    { id: 2, nombre: "María", apellido: "López", email: "maria@example.com", cedula: "87654321" },
-    { id: 3, nombre: "Carlos", apellido: "Ruiz", email: "carlos@example.com", cedula: "246857" },
-  ]);
+  const { alumnos, agregarAlumno, borrarAlumno } = useAlumnos();
+  const { matriculas } = useMatriculas();
 
   const [nuevoAlumno, setNuevoAlumno] = useState({
     nombre: "",
@@ -15,20 +14,33 @@ export default function Alumnos() {
     cedula: "",
   });
 
-  const agregarAlumno = () => {
+  const [error, setError] = useState("");
+
+  const handleAgregar = () => {
     const { nombre, apellido, email, cedula } = nuevoAlumno;
-    if (nombre && apellido && email && cedula) {
-      const nuevo = {
-        id: Date.now(),
-        ...nuevoAlumno,
-      };
-      setAlumnos([...alumnos, nuevo]);
-      setNuevoAlumno({ nombre: "", apellido: "", email: "", cedula: "" });
+    if (!nombre || !apellido || !email || !cedula) {
+      setError("Por favor completá todos los campos.");
+      return;
     }
+
+    agregarAlumno(nuevoAlumno);
+    setNuevoAlumno({ nombre: "", apellido: "", email: "", cedula: "" });
+    setError("");
   };
 
-  const eliminarAlumno = (id) => {
-    setAlumnos(alumnos.filter((al) => al.id !== id));
+  const handleEliminar = (id) => {
+    borrarAlumno(id);
+  };
+
+  const verMatriculas = (idAlumno) => {
+    const alumno = alumnos.find((a) => a.id === idAlumno);
+    const inscripciones = matriculas.filter((m) => m.idAlumno === idAlumno);
+
+    const mensaje = inscripciones.length
+      ? inscripciones.map((m) => `• ${m.curso} (${m.año})`).join("\n")
+      : "Este alumno no está matriculado en ningún curso.";
+
+    alert(`Alumno: ${alumno.nombre} ${alumno.apellido}\n\nMatriculado en:\n${mensaje}`);
   };
 
   return (
@@ -36,7 +48,7 @@ export default function Alumnos() {
       <h2>Gestión de Alumnos</h2>
 
       <div className="botones-superior">
-        <button onClick={agregarAlumno}>+ Nuevo Alumno</button>
+        <button className="btn-primary" onClick={handleAgregar}>+ Nuevo Alumno</button>
       </div>
 
       <div className="formulario-alumno">
@@ -66,34 +78,38 @@ export default function Alumnos() {
         />
       </div>
 
-      <table className="tabla-alumnos">
-        <thead>
-          <tr>
-            <th>ID</th>
-            <th>Nombre</th>
-            <th>Apellido</th>
-            <th>Email</th>
-            <th>Cédula</th>
-            <th>Acciones</th>
-          </tr>
-        </thead>
-        <tbody>
-          {alumnos.map((al) => (
-            <tr key={al.id}>
-              <td>{al.id}</td>
-              <td>{al.nombre}</td>
-              <td>{al.apellido}</td>
-              <td>{al.email}</td>
-              <td>{al.cedula}</td>
-              <td>
-                <button onClick={() => alert(JSON.stringify(al, null, 2))}>Ver</button>
-                <button onClick={() => alert("Función de edición pendiente")}>Editar</button>
-                <button onClick={() => eliminarAlumno(al.id)}>Eliminar</button>
-              </td>
+      {error && <p className="error-message">{error}</p>}
+
+      <div className="table-container">
+        <table className="tabla-alumnos">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nombre</th>
+              <th>Apellido</th>
+              <th>Email</th>
+              <th>Cédula</th>
+              <th>Acciones</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {alumnos.map((al) => (
+              <tr key={al.id}>
+                <td>{al.id}</td>
+                <td>{al.nombre}</td>
+                <td>{al.apellido}</td>
+                <td>{al.email}</td>
+                <td>{al.cedula}</td>
+                <td>
+                  <button className="btn-primary" onClick={() => verMatriculas(al.id)}>Ver</button>
+                  <button className="btn-primary" onClick={() => alert("Función de edición pendiente")}>Editar</button>
+                  <button className="btn-primary" onClick={() => handleEliminar(al.id)}>Eliminar</button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }

@@ -1,9 +1,17 @@
+:root {
+  --color-fondo: #f5f7fa;
+  --color-primario: #0b74ff;
+  --color-secundario: #ffffff;
+  --color-texto: #222;
+}
+
+/* Contenedor general */
 .section-container {
   padding: 40px;
   background-color: var(--color-fondo);
 }
 
-/* Botón superior */
+/* Botones superiores */
 .botones-superior {
   display: flex;
   justify-content: flex-end;
@@ -18,16 +26,16 @@
   border-radius: 6px;
   font-size: 14px;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
 }
 
 .botones-superior button:hover {
-  background-color: #333;
+  background-color: #095ec4;
   transform: translateY(-2px);
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
 
-/* Formulario para agregar alumno */
+/* Formulario de alumno */
 .formulario-alumno {
   display: flex;
   gap: 12px;
@@ -69,7 +77,7 @@
   color: var(--color-texto);
 }
 
-/* Botones dentro de la tabla */
+/* Botones en tabla */
 .tabla-alumnos button {
   background-color: var(--color-primario);
   color: var(--color-secundario);
@@ -79,11 +87,11 @@
   margin: 0 4px;
   font-size: 13px;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
 }
 
 .tabla-alumnos button:hover {
-  background-color: #333;
+  background-color: #095ec4;
   transform: scale(1.05);
   box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
 }

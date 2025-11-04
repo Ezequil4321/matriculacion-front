@@ -1,24 +1,21 @@
-/* --- 🎨 Mejoras visuales y ajustes finos --- */
-
-/* Variables extendidas (si usás :root en Global.css) */
 :root {
   --primary: #0b74ff;
   --primary-600: #095ec4;
   --text: #222;
 }
 
-/* Centrado vertical total para login y registro */
+/* Centrado vertical para login y registro */
 .login-wrapper,
 .registro-wrapper {
-  min-height: calc(100vh - 60px);
+  min-height: 100vh;
   background: linear-gradient(135deg, #a5d8ff 0%, #ffffff 100%);
-  padding: 2rem;
   display: flex;
   justify-content: center;
   align-items: center;
+  padding: 2rem;
 }
 
-/* Tarjetas con animación suave */
+/* Tarjetas con animación */
 .login-card,
 .registro-card {
   background-color: #fff;
@@ -41,7 +38,7 @@
   }
 }
 
-/* Botón principal con hover destacado */
+/* Botón principal */
 .btn-primary {
   background-color: var(--primary);
   color: #fff;
@@ -58,7 +55,7 @@
   box-shadow: 0 8px 20px rgba(11, 116, 255, 0.25);
 }
 
-/* Input con focus elegante */
+/* Inputs con focus */
 input:focus,
 select:focus {
   border-color: var(--primary);
@@ -66,7 +63,7 @@ select:focus {
   outline: none;
 }
 
-/* Navbar moderna con fondo translúcido */
+/* Navbar moderna */
 .navbar {
   background: rgba(255, 255, 255, 0.8);
   backdrop-filter: blur(10px);
@@ -80,7 +77,6 @@ select:focus {
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
-/* Links de la navbar con efecto al pasar */
 .navbar a {
   color: var(--text);
   font-weight: 500;
@@ -95,7 +91,7 @@ select:focus {
   color: var(--primary-600);
 }
 
-/* Responsive para tarjetas */
+/* Responsive */
 @media (max-width: 768px) {
   .login-card,
   .registro-card {

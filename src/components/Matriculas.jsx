@@ -1,54 +1,37 @@
 import React, { useState } from "react";
+import { useMatriculas } from "../hooks/useMatriculas";
 import "../styles/Global.css";
 
 export default function Matriculas() {
-  const [matriculas, setMatriculas] = useState([
-    {
-      id: 1,
-      alumno: "Juan Pérez",
-      curso: "Programación I",
-      fecha: "2025-10-27 00:47",
-    },
-    {
-      id: 2,
-      alumno: "Ana López",
-      curso: "Matemática",
-      fecha: "2025-10-27 00:47",
-    },
-    {
-      id: 3,
-      alumno: "Pedro García",
-      curso: "Lógica",
-      fecha: "2025-10-27 00:47",
-    },
-  ]);
+  const { matriculas, agregarMatricula, borrarMatricula } = useMatriculas();
 
   const [alumno, setAlumno] = useState("");
   const [curso, setCurso] = useState("");
+  const [error, setError] = useState("");
 
-  const agregarMatricula = () => {
-    if (alumno && curso) {
-      const nueva = {
-        id: Date.now(),
-        alumno,
-        curso,
-        fecha: new Date().toLocaleString(),
-      };
-      setMatriculas([...matriculas, nueva]);
-      setAlumno("");
-      setCurso("");
+  const handleAgregar = () => {
+    if (!alumno.trim() || !curso.trim()) {
+      setError("Por favor completá ambos campos.");
+      return;
     }
-  };
 
-  const eliminarMatricula = (id) => {
-    setMatriculas(matriculas.filter((m) => m.id !== id));
+    const nueva = {
+      alumno,
+      curso,
+      fecha: new Date().toLocaleString(),
+    };
+
+    agregarMatricula(nueva);
+    setAlumno("");
+    setCurso("");
+    setError("");
   };
 
   return (
     <div className="pagina-contenido">
       <h2>Gestión de Matrículas</h2>
 
-      <div className="formulario-matricula">
+      <div className="formulario-alumno">
         <input
           type="text"
           placeholder="Nombre del alumno"
@@ -57,37 +40,45 @@ export default function Matriculas() {
         />
         <input
           type="text"
-          placeholder="Curso"
+          placeholder="Nombre del curso"
           value={curso}
           onChange={(e) => setCurso(e.target.value)}
         />
-        <button onClick={agregarMatricula}>Agregar Matrícula</button>
+        <button className="btn-primary" onClick={handleAgregar}>
+          Agregar Matrícula
+        </button>
       </div>
 
-      <table className="tabla-matriculas">
-        <thead>
-          <tr>
-            <th>ID</th>
-            <th>Alumno</th>
-            <th>Curso</th>
-            <th>Fecha de Inscripción</th>
-            <th>Acciones</th>
-          </tr>
-        </thead>
-        <tbody>
-          {matriculas.map((m) => (
-            <tr key={m.id}>
-              <td>{m.id}</td>
-              <td>{m.alumno}</td>
-              <td>{m.curso}</td>
-              <td>{m.fecha}</td>
-              <td>
-                <button onClick={() => eliminarMatricula(m.id)}>Eliminar</button>
-              </td>
+      {error && <p className="error-message">{error}</p>}
+
+      <div className="table-container">
+        <table className="tabla-alumnos">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Alumno</th>
+              <th>Curso</th>
+              <th>Fecha de Inscripción</th>
+              <th>Acciones</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {matriculas.map((m) => (
+              <tr key={m.id}>
+                <td>{m.id}</td>
+                <td>{m.alumno}</td>
+                <td>{m.curso}</td>
+                <td>{m.fecha}</td>
+                <td>
+                  <button className="btn-primary" onClick={() => borrarMatricula(m.id)}>
+                    Eliminar
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }
